@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ecf0f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  max-width: 500px;
+  width: 90%;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #f39c12, #f1c40f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.room-ui p {
+  color: #bdc3c7;
+  margin-bottom: 1.5rem;
+}
+
+.room-input-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.room-ui input {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'Outfit', sans-serif;
+}
+
+.room-ui input:focus {
+  border-color: #3498db;
+  background: rgba(255,255,255,0.15);
+}
+
+.room-ui button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(45deg, #e74c3c, #c0392b);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'Outfit', sans-serif;
+}
+
+.room-ui button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+.room-ui button:active {
+  transform: translateY(0);
+}
+
+.game-info h2 {
+  font-size: 1.5rem;
+  color: #bdc3c7;
+  margin-top: 0;
+}
+
+.highlight {
+  color: #3498db;
+  font-weight: 800;
+}
+
+.scoreboard {
+  background: rgba(0,0,0,0.25);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.scoreboard h3 {
+  margin-top: 0;
+  color: #2ecc71;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scoreboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.scoreboard li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.03);
+  transition: background 0.3s ease;
+}
+
+.scoreboard li.current-player {
+  background: rgba(52, 152, 219, 0.2);
+  border-left: 4px solid #3498db;
+}
+
+.player-score {
+  font-weight: 800;
+  color: #f1c40f;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 0 auto;
+  max-width: 400px;
+}
+
+.hole {
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 10%, #7f8c8d, #2c3e50);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 15px 25px rgba(0,0,0,0.6), 0 5px 10px rgba(0,0,0,0.2);
+  border: 4px solid #34495e;
+}
+
+.mole {
+  width: 70%;
+  height: 80%;
+  background: radial-gradient(circle at 30% 30%, #e67e22, #d35400);
+  border-radius: 50% 50% 10% 10%;
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  cursor: pointer;
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.4);
+  transform: translateY(100%);
+  animation: popUp 0.2s forwards;
+}
+
+/* Add some eyes and a nose for the mole to make it cute */
+.mole::before, .mole::after {
+  content: '';
+  position: absolute;
+  background: #2c3e50;
+  border-radius: 50%;
+}
+
+.mole::before {
+  /* Eyes */
+  width: 12px;
+  height: 12px;
+  top: 25%;
+  left: 20%;
+  box-shadow: 25px 0 0 #2c3e50;
+}
+
+.mole::after {
+  /* Nose */
+  width: 16px;
+  height: 10px;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffb8b8;
+}
+
+@keyframes popUp {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(10%); }
+}
+
+.mole:active {
+  transform: translateY(10%) scale(0.9);
+  filter: brightness(1.2);
+}
